@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "مركز القيادة الدراسي الأزهري"
+version = "1.0.0"
+id = "artifacts/azhar-study-hub"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24468
+
+[services.development]
+run = "pnpm --filter @workspace/azhar-study-hub run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/azhar-study-hub", "run", "build" ]
+publicDir = "artifacts/azhar-study-hub/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24468"
+BASE_PATH = "/"
